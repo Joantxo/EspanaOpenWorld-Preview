@@ -3,11 +3,11 @@ import {buildWorld} from './world.js';
 import {createPlayer} from './player.js';
 const canvas=document.querySelector('#scene');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
-const scene=new THREE.Scene();scene.background=new THREE.Color('#a9c5c8');scene.fog=new THREE.Fog('#a9c5c8',130,390);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#b8cbd0');scene.fog=new THREE.Fog('#b8cbd0',210,560);
 const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,700);
-scene.add(new THREE.HemisphereLight('#dcecff','#59634b',2.0));
-const sun=new THREE.DirectionalLight('#fff0d6',3.0);sun.position.set(-90,140,75);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
+scene.add(new THREE.HemisphereLight('#e4efff','#59634b',2.25));
+const sun=new THREE.DirectionalLight('#fff0d6',3.0);sun.position.set(-120,190,90);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-150;sun.shadow.camera.right=150;sun.shadow.camera.top=150;sun.shadow.camera.bottom=-150;sun.shadow.bias=-0.00015;scene.add(sun);
 const {spawn}=buildWorld(scene);const player=createPlayer(scene);player.group.position.copy(spawn);
 let yaw=0,pitch=.27,moveX=0,moveY=0,sprinting=false,jumpQueued=false,dragging=false,lastX=0,lastY=0,walkTime=0;
 const stickArea=document.querySelector('#stickArea'),knob=document.querySelector('#stickKnob');
@@ -29,5 +29,5 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
  const target=player.group.position.clone().add(new THREE.Vector3(0,1.55,0));const distance=8.5;const offset=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch)*distance,Math.sin(pitch)*distance+2.2,Math.cos(yaw)*Math.cos(pitch)*distance);camera.position.lerp(target.clone().add(offset),1-Math.pow(.001,dt));camera.lookAt(target);
  renderer.render(scene,camera);
 }
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
 frame();setTimeout(()=>document.querySelector('#loading').classList.add('hide'),900);
